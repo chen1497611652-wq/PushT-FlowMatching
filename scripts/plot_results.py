@@ -1,4 +1,4 @@
-"""Plot only archived, matched development results."""
+"""Plot archived matched comparisons and the separate G2 historical best."""
 import argparse
 import csv
 from pathlib import Path
@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter
 
 from src.config import ROOT, read_json
-from src.statistics import ORDER, summarize
+from src.statistics import ORDER, episode_metrics, summarize
 
 
 COLORS = ('#536476', '#157493', '#8462a3')
@@ -19,6 +19,7 @@ MUTED = '#506477'
 LIGHT = '#e5edf3'
 CASESET = 'Training seed 44  /  Development starts 18240–18279  /  Epoch 80 EMA'
 CORE = ROOT / 'results/evidence/official_comparison'
+HISTORICAL = ROOT / 'results/evidence/m2_combined_orthogonal_seed44'
 
 
 def title(fig, heading, subtitle):
@@ -39,20 +40,27 @@ def style(ax):
     ax.tick_params(length=0, pad=7)
 
 
-def plot_success(result, output):
-    fig, ax = plt.subplots(figsize=(8, 3.6))
-    fig.subplots_adjust(left=.25, right=.96, top=.73, bottom=.22)
-    title(fig, 'Strict closed-loop success', CASESET)
-    metrics = result['metrics']
-    rates = [metrics[m]['success_rate'] for m in ORDER]
-    ax.barh(ORDER, rates, color=COLORS, height=.50)
-    for i, m in enumerate(ORDER):
-        row = metrics[m]
-        ax.text(rates[i] + .014, i, f"{rates[i]:.2%}  ({row['successes']}/{row['episodes']})", va='center', color=INK)
-    ax.invert_yaxis()
-    ax.set(xlim=(0, 1), xlabel='Strict success rate')
-    ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
-    style(ax)
+def plot_success(result, historical, historical_bounds, output):
+    fig, (matched_ax, historical_ax) = plt.subplots(2, 1, sharex=True, figsize=(8, 5.1), height_ratios=(3, 1))
+    fig.subplots_adjust(left=.25, right=.96, top=.73, bottom=.18, hspace=.75)
+    title(fig, 'Strict closed-loop success', 'Training seed 44  /  Epoch 80 EMA')
+    start, end = historical_bounds
+    panels = (
+        (matched_ax, ORDER, result['metrics'], COLORS, 'Matched comparison · Development starts 18240–18279'),
+        (historical_ax, ('OutputOrth-G2',), {'OutputOrth-G2': historical}, (COLORS[1],),
+         f'Historical best · Separate development starts {start}–{end}'),
+    )
+    for ax, labels, metrics, colors, heading in panels:
+        ax.set_title(heading, loc='left', pad=9, fontsize=10.5, fontweight='bold', color=INK)
+        rates = [metrics[label]['success_rate'] for label in labels]
+        ax.barh(labels, rates, color=colors, height=.50)
+        for i, label in enumerate(labels):
+            row = metrics[label]
+            ax.text(rates[i] + .014, i, f"{rates[i]:.2%}  ({row['successes']}/{row['episodes']})", va='center', color=INK)
+        ax.set_ylim(len(labels) - .5, -.5)
+        style(ax)
+    historical_ax.set(xlim=(0, 1), xlabel='Strict success rate')
+    historical_ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
     finish(fig, output, 'strict_success.png', 'Strict success requires peak coverage >95%. Each environment start has three noise draws.')
 
 
@@ -114,9 +122,12 @@ def main():
     plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10, 'axes.labelcolor': MUTED,
                          'ytick.color': INK, 'xtick.color': MUTED})
     results = summarize(read_json(CORE / 'episodes.json'), read_json(CORE / 'protocol.json'))['aggregate']
+    historical_protocol = read_json(HISTORICAL / 'protocol.json')
+    historical = episode_metrics(read_json(HISTORICAL / 'episodes.json')['OutputOrth'],
+                                 historical_protocol['environment']['success_coverage_strictly_above'])
     with (ROOT / 'results/summary.csv').open(encoding='utf-8-sig', newline='') as stream:
         rows = {r['model']: r for r in csv.DictReader(stream) if r['evidence'] == 'matched_official_development'}
-    plot_success(results, args.output)
+    plot_success(results, historical, historical_protocol['environment_bounds'], args.output)
     plot_effects(results, args.output)
     plot_resources(rows, args.output)
 

@@ -16,17 +16,22 @@ PushT 要求二维推杆把 T 形物块推到目标位姿。策略从当前 5 �
 
 ## Key Results
 
+### Closed-Loop Success
+
+训练 Seed 44 · E80 EMA · 每批 40 个起点，每起点三份噪声。
+
+| 开发批次 | 模型 | 严格成功（峰值覆盖率 >95%） | 平均峰值 | 平均峰末回落 | 参数量 |
+|---|---|---:|---:|---:|---:|
+| 18240–18279 · 同批对照 | Official-MLP-8L | 6.67%（8/120） | 67.72% | 14.49 pp | 16.99M |
+| 18240–18279 · 同批对照 | OutputOrth-G2 | 40.83%（49/120） | 92.33% | 4.18 pp | 12.66M |
+| 18240–18279 · 同批对照 | E1-8L | 50.00%（60/120） | 91.86% | 4.12 pp | 16.99M |
+| 17960–17999 · 历史最高 | OutputOrth-G2 | **60.00%（72/120）** | 93.49% | 3.53 pp | 12.66M |
+
+![Strict success rates for the matched 18240–18279 batch and the separate G2 historical best of 60.00% on 17960–17999](results/figures/strict_success.png)
+
 ### Matched Development Comparison
 
-Seed 44 · 开发起点 **18240–18279** · 每起点三份相同噪声 · 各 120 回合 · E80 EMA。
-
-| 模型 | 严格成功（峰值覆盖率 >95%） | 平均峰值 | 平均峰末回落 | 参数量 |
-|---|---:|---:|---:|---:|
-| Official-MLP-8L | 6.67%（8/120） | 67.72% | 14.49 pp | 16.99M |
-| OutputOrth-G2 | 40.83%（49/120） | 92.33% | 4.18 pp | 12.66M |
-| E1-8L | 50.00%（60/120） | 91.86% | 4.12 pp | 16.99M |
-
-![Three matched strict success rates](results/figures/strict_success.png)
+下列配对差与置信区间使用 `18240–18279` 的共同起点和噪声。
 
 | 配对比较 | 差值（pp） | 95% CI（pp） |
 |---|---:|---:|
