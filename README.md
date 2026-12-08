@@ -2,15 +2,21 @@
 
 **Official Reproduction and Architecture Optimization on PushT**
 
-从 Much Ado About Noising 官方 MLP 架构出发，在 PyTorch 中复现 8×512 Residual MLP，并设计 6×512 的 **OutputOrth-G2**。在完全共用的 Seed 44 开发批上，G2 相对本地官方架构复现的严格成功率提高 **34.17 个百分点**，参数量减少 **25.46%**。输出头初始化的两次单变量消融在 Seed 44、45 上均取得正向点估计。 [同批原始回合](results/evidence/official_comparison/episodes.json) · [比较审计](docs/model_comparison/official_vs_outputorth.md)
+> **OutputOrth-G2 历史开发集最高严格成功率 · 60.00%（72/120）**
+>
+> 开发起点 **17960–17999** · 训练 Seed 44 · E80 EMA。 [原始逐回合记录](results/evidence/m2_combined_orthogonal_seed44/episodes.json)
 
-> **English abstract.** We reproduce the Much Ado About Noising MLP architecture within a local, state-based PushT Flow Matching pipeline. Our OutputOrth-G2 policy achieves 49/120 strict successes versus 8/120 for the local official-architecture reproduction on the same Seed 44 development cases. The paired gain is 34.17 percentage points (95% CI 25.83–42.50), with 25.46% fewer parameters. The claim is scoped to the local training and evaluation protocol.
+从 Much Ado About Noising 官方 MLP 架构出发，在 PyTorch 中复现 8×512 Residual MLP，并设计 6×512 的 **OutputOrth-G2**。在共用开发批 **18240–18279** 上，G2 相对本地官方架构复现的严格成功率提高 **34.17 个百分点**，参数量减少 **25.46%**。输出头初始化的两次单变量消融在 Seed 44、45 上均取得正向点估计。 [同批原始回合](results/evidence/official_comparison/episodes.json) · [比较审计](docs/model_comparison/official_vs_outputorth.md)
+
+> **English abstract.** We reproduce the Much Ado About Noising MLP architecture within a local, state-based PushT Flow Matching pipeline. OutputOrth-G2 achieved a historical best of 60.00% (72/120) on development starts 17960–17999. On the matched development starts 18240–18279 (training seed 44), G2 achieved 49/120 versus 8/120 for the local official-architecture reproduction. The paired gain is 34.17 percentage points (95% CI 25.83–42.50), with 25.46% fewer parameters. The claim is scoped to the local training and evaluation protocol.
 
 ## Project Overview
 
 PushT 要求二维推杆把 T 形物块推到目标位姿。策略从当前 5 维状态生成未来 8 步动作，执行后重规划。项目考察残差 MLP 的深度与宽度、速度场的时间条件，以及初始化如何影响闭环覆盖率。对照复现沿用本地数据、速度 MSE 和 Euler 采样，比较范围为本地架构实验。官方论文报告的训练管线与成绩属于另一实验口径。
 
 ## Key Results
+
+### Matched Development Comparison
 
 Seed 44 · 开发起点 **18240–18279** · 每起点三份相同噪声 · 各 120 回合 · E80 EMA。
 
@@ -28,7 +34,7 @@ Seed 44 · 开发起点 **18240–18279** · 每起点三份相同噪声 · 各 
 | E1-8L − Official-MLP-8L | +43.33 | [+32.50, +54.17] |
 | E1-8L − OutputOrth-G2 | +9.17 | [−1.67, +20.00] |
 
-E1-8L 对 G2 的区间跨零，该批证据不足以认定 E1-8L 优于 G2。G2 的历史最高开发成绩为 **72/120（60.00%）**，来自另一批起点 **17960–17999**。该批 Combined 为 **52/120**。 [共用开发协议](results/evidence/official_comparison/protocol.json) · [17960–17999 原始回合](results/evidence/m2_combined_orthogonal_seed44/episodes.json) · [全部汇总](results/summary.csv)
+E1-8L 对 G2 的区间跨零，该批证据不足以认定 E1-8L 优于 G2。 [共用开发协议](results/evidence/official_comparison/protocol.json) · [全部汇总](results/summary.csv)
 
 ![Paired effects and 95% bootstrap intervals](results/figures/paired_success_gain.png)
 
