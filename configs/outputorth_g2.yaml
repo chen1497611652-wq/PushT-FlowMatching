@@ -1,0 +1,22 @@
+name: OutputOrth-G2
+checkpoint_tag: OutputOrth
+model:
+  kind: outputorth
+  width: 512
+  blocks: 6
+  time_dim: 32
+  expansion: 4
+  dropout: 0.0
+  parameters: 12664848
+default_seed: 44
+seeds:
+  44:
+    extra_block_seeds: [44021, 44022]
+    output_seed: 44032
+    output_gain: 0.5800915072562592
+    initial_sha256: cef551f1c02436b876949c595a86c868e27e8e0cff532b683b5b4ef20398bee5
+  45:
+    extra_block_seeds: [45021, 45022]
+    output_seed: 45032
+    output_gain: 0.579096165661986
+    initial_sha256: 94575c2d8810e4db4352f504f86df8e38aa5e282155b7fa3007cd713f1392e8f

@@ -1,0 +1,22 @@
+# Experiment History
+
+这里的得分来自历史 E80 EMA 开发记录。每个模型、每个训练种子、每批开发起点对应 120 个回合。区间为 50,000 次起点聚类配对 Bootstrap 的 95% CI。跨不同开发批列出的结果各用本批参照。 [公开逐回合汇总](../results/summary.csv) · [归档文件与哈希](../results/source_manifest.json)
+
+| 问题与实验假设 | 改动与配对基线 | 开发成绩与配对差（pp） | 决策及依据 |
+|---|---|---|---|
+| 隐藏宽度提升表示能力 | 4×256 A1 → 4×512，块数与时间输入固定 | Seed 43，17360–17399，21→50，+24.17 [+12.50, +35.00]。Seed 44/45，17400–17439，31→43、25→46，+10.00 [0.00, +20.00]、+17.50 [+6.67, +28.33]。 [初筛](../experiments/architecture/width512.json) · [复验](../experiments/architecture/width512_confirmation.json) | 保留 512，三种子点估计同向。 |
+| 继续加宽和恢复 Dropout | 4×512 → 4×768；再在同宽上启用 Dropout 0.1 | Seed 43，17440–17479，43→40→33。逐项差 −2.50 [−14.17, +9.17]、−5.83 [−15.83, +4.17]。 [汇总](../experiments/architecture/width768_dropout.json) | 保留 512，增加参数量和 Dropout 的两项点估计均下降。 |
+| 残差深度有适宜区间 | 4/6/8 块均为 512 宽，新增块正交，旧权重初值保留 | Seed 43，17480–17519，46/59/49。6−4 为 +10.83 [−1.67, +23.33]，8−6 为 −8.33 [−20.83, +4.17]。Seed 44/45，17560–17599，6−4 为 +10.83 [0.00, +21.67]、+6.67 [−5.83, +18.33]。 [初筛](../experiments/architecture/depth512.json) · [复验](../experiments/architecture/depth512_confirmation.json) | 6×512 经两种子正向点估计复现，成为后续 M2 消融主干。8 块版本暂缓。 |
+| 加大时间编码可提高表示力 | M2 的 32 维扩展至 128 维，保留旧频率和投影列，新列零初始化 | Seed 43，17600–17639，55→61，+5.00 [−5.83, +16.67]。Seed 44/45，17640–17679，60→50、52→48，−8.33 [−19.17, +2.50]、−3.33 [−14.17, +7.50]。 [初筛](../experiments/time_embedding/time128.json) · [复验](../experiments/time_embedding/time128_confirmation.json) | 保留 32 维，初筛方向在复验中反转。 |
+| 64/96 维可能比 128 维温和 | M2 32→64/96，频率表嵌套 | Seed 44/45，17680–17719，两种子等权差 −2.08 [−10.00, +5.42] / +1.67 [−6.67, +9.58]。G2 上单独试 96 维，18000–18039，57→55，−1.67 [−13.33, +10.83]。 [多维度](../experiments/time_embedding/time_dimensions.json) · [G2 上的 OT96](../results/evidence/m2_ot96_seed44/summary.json) | 保留 32 维，两条验证路线均无明确收益。 |
+| 官方 `s/t` 基函数影响速度估计 | 单时间 G2 → E1 两槽线性编码；投影采用岭回归映射 | Seed 44，18120–18159，56→65，+7.50 [−4.17, +18.33]。 [原始汇总](../results/evidence/g2_e1_official_st_seed44/summary.json) | 作为 E1 分支保留供深入比较。G2 仍用单 `t`。 |
+| 网络两端归一化可能稳定闭环 | M2 仅加 InputNorm / 仅加 FinalNorm / 同时加，其他块相同 | Seed 44/45，17720–17759。等权相对 M2 分别 +0.83 [−7.50, +9.17]、−11.67 [−20.00, −2.92]、−12.08 [−20.42, −3.75]。 [两端归一化](../experiments/normalization/layernorm.json) | 保留 M2 两端结构。FinalNorm 两组的闭环严格成功下降。 |
+| 外围组件组合能否改善深层模型 | 8×256 M1-3a 上加入 InputNorm、Input GELU 与 FinalNorm | Seed 43，17320–17359，45→7，−31.67 [−40.83, −22.50]。 [原始汇总](../experiments/architecture/full_peripheral.json) | 组合停止。组合结果属于整体改动。 |
+| 时间条件进入残差块能否改善末端控制 | G2 第六块 Norm1 后引入零初始化 FiLM | Seed 44，18080–18119，58→50，−6.67 [−18.33, +5.00]。 [FiLM-B 汇总](../results/evidence/m2_film_b_seed44/summary.json) | 保留 G2，该设置未提高成功率。 |
+| 输入权重几何能否稳定特征尺度 | M2 输入投影列正交，匹配原 Frobenius 范数 | Seed 44，17800–17839，57→61，+3.33 [−7.50, +14.17]。Seed 45，17840–17879，44→61，+14.17 [+3.33, +25.00]。 [Seed 44](../experiments/initialization/input_seed44.json) · [Seed 45](../experiments/initialization/input_seed45.json) | 保留为有正向迹象的消融。与输出头方案的比较优先使用四臂同批实验。 |
+| 输出权重几何能否改善速度头 | M2 → OutputOrth-G2，仅输出头行正交并匹配原尺度 | Seed 44，17880–17919，51→67，+13.33 [0.00, +25.83]。Seed 45，17920–17959，49→55，+5.00 [−7.50, +16.67]。 [Seed 44](../results/evidence/m2_output_orthogonal_seed44/summary.json) · [Seed 45](../results/evidence/m2_output_orthogonal_seed45/summary.json) | 保留 G2，两种子点估计同向且峰末回落减少。 |
+| 输入/输出正交能否叠加 | Seed 44 同批 2×2 初始化消融 | 17960–17999，M2/InputOrth/G2/Combined 为 59/60/72/52。G2−Combined +16.67 [+5.00, +28.33]，G2−M2 +10.83 [0.00, +21.67]。 [四臂汇总](../results/evidence/m2_combined_orthogonal_seed44/summary.json) | 保留仅输出正交，组合在该批表现下滑。 |
+| 输出 gain 的敏感性 | G1/G2/G3 采用同一方向，gain 为 0.9g/g/1.1g | Seed 44，18040–18079，62/68/63。G1−G2 −5.00 [−17.50, +7.50]，G3−G2 −4.17 [−16.67, +8.33]。 [Gain 汇总](../results/evidence/m2_output_gain_seed44/summary.json) | 保留原尺度匹配规则。两个扰动的区间均跨零。 |
+| 多两个块能否提升 E1 | E1-6L → E1-8L，时间特征不变 | Seed 44，18200–18239，46→51，+4.17 [−10.00, +17.50]，两个分段为 −5.00/+13.33 pp。 [深度汇总](../results/evidence/e1_depth8_seed44/summary.json) | 暂保留六层 E1。八层继续作为官方同深对照。 |
+| E1-8L 相对 G2 是否稳健 | 原 E80 EMA 权重在同一批复跑 | Seed 44，17960–17999，G2 72、E1-8L 56，后者差 −13.33 [−21.67, −5.00]。在 18240–18279 变为 49、60，后者差 +9.17 [−1.67, +20.00]。 [17960 批](../results/evidence/e1_8l_vs_g2_dev17960_seed44/summary.json) · [18240 批](../results/evidence/official_comparison/summary.json) | 保留 G2 作为优化版本。两个开发批的 E1-8L 点估计方向不同。 |
+| 直接比较完整官方架构 | 8×512、官方 s/t、两端 LayerNorm、Dropout 0.1、gain=1 | Seed 44，18240–18279，Official 8、G2 49、E1-8L 60。G2−Official +34.17 [+25.83, +42.50]。 [原始回合](../results/evidence/official_comparison/episodes.json) | 保留 Official 作为复现基线，报告本地配置级差异。 |

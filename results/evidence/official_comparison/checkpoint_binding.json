@@ -1,0 +1,26 @@
+{
+  "weights": {
+    "OutputOrth-G2": {
+      "path": "outputs/fm_next_stage/m2_output_orthogonal_seed44/runs/seed44/epoch_80_ema.pt",
+      "sha256": "5b8bab03624809b14700c9572855d63fe3d5762b5c3b8706cf38cf3fb0fd30f0"
+    },
+    "E1-8L": {
+      "path": "outputs/fm_next_stage/e1_depth8_seed44/runs/seed44/epoch_80_ema.pt",
+      "sha256": "6397c94cdf3d0c0118e261d68f5b4e5b75f05ab037c1d064aefeb0c1a4a87d29",
+      "tensor_sha256": "28cab24c8709c83e44659f7278514b24512130a2dc82622f56987f3c65a50bb3"
+    },
+    "Official-MLP-8L": {
+      "path": "outputs/fm_next_stage/official_mlp_8x512_seed44/runs/seed44/epoch_80_ema.pt",
+      "sha256": "97fa0abf1ae04a5cb66c857abe124d4a52adf8a80034b59417dc4091505a4c50",
+      "tensor_sha256": "8976bbf139cfe59526d52c29f5d27000b30f911ab6a48d1c3206a2fd49388cdc"
+    }
+  },
+  "seed": 44,
+  "workers": 8,
+  "protocol_sha256": "a945edf06688baeb813b97461c7a2198bf92b8bb35e430433adbc1ad2ea75a19",
+  "training_diagnostic_sha256": "d0145fcfed942665138281dca64642c4085d5c76cd5a0444e8805ad0388bb7c0",
+  "rollout_sha256": "f78baf01ac7a0f47785d74395db706a0b9cf1911e8007088f7be8c0289b3f144",
+  "worker_sha256": "fecbd2690d4d9e1f06e03d32f0f89bece8b6ea95eee3535d6b71d8c55174b071",
+  "evaluator_sha256": "fad9c14461e663db3c32c66963bffe3ccfaa29c61b5b3e4d3f0e0fe14e539df1",
+  "dedup_sha256": "f50f0295db56be378c27d722d8b34f512972b128870c074472c3b743c9202266"
+}

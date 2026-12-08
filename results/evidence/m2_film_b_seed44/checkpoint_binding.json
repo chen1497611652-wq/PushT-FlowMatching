@@ -1,0 +1,20 @@
+{
+  "seed": 44,
+  "weights": {
+    "G2": {
+      "path": "outputs/fm_next_stage/m2_output_orthogonal_seed44/runs/seed44/epoch_80_ema.pt",
+      "sha256": "5b8bab03624809b14700c9572855d63fe3d5762b5c3b8706cf38cf3fb0fd30f0"
+    },
+    "FiLM-B": {
+      "path": "outputs/fm_next_stage/m2_film_b_seed44/runs/seed44/epoch_80_ema.pt",
+      "sha256": "edd454f86a169a05738aef3acc5c2a6d19397f294ad099e89e8c0466e7180540",
+      "tensor_sha256": "7e6cbd9aac0945198d49fd940a815b2340fd8e25610cfcddb209b774b5ea1ca6"
+    }
+  },
+  "protocol_sha256": "e3bc106c6e755e5b682f12b8a0813b40133f4c729e47962ecae9cbe8bd852779",
+  "training_sha256": "520ebc3755f66ccb1bb7d5ae8ce2ff1d24ab3e8cb3170cf42339c59f7e723040",
+  "worker_sha256": "fecbd2690d4d9e1f06e03d32f0f89bece8b6ea95eee3535d6b71d8c55174b071",
+  "rollout_sha256": "f78baf01ac7a0f47785d74395db706a0b9cf1911e8007088f7be8c0289b3f144",
+  "evaluator_sha256": "e475fa1757e884ffe99c49fdbc876a47f7322cf450a8293b5a94a3f06ae55364",
+  "workers": 8
+}

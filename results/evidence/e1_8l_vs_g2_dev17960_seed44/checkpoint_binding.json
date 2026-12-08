@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "weights": {
+    "OutputOrth-G2": {
+      "path": "outputs/fm_next_stage/m2_output_orthogonal_seed44/runs/seed44/epoch_80_ema.pt",
+      "sha256": "5b8bab03624809b14700c9572855d63fe3d5762b5c3b8706cf38cf3fb0fd30f0",
+      "tensor_sha256": "888c6d08a966a72fb2cf99e45e79f9d7020c05971724f9f0d7f59b807312a4ed",
+      "metadata": {
+        "train_seed": 44,
+        "epoch": 80,
+        "weight_type": "ema",
+        "model_variant": "OutputOrth",
+        "optimizer_updates": 54400,
+        "ema_updates": 54400
+      }
+    },
+    "E1-8L": {
+      "path": "outputs/fm_next_stage/e1_depth8_seed44/runs/seed44/epoch_80_ema.pt",
+      "sha256": "6397c94cdf3d0c0118e261d68f5b4e5b75f05ab037c1d064aefeb0c1a4a87d29",
+      "tensor_sha256": "28cab24c8709c83e44659f7278514b24512130a2dc82622f56987f3c65a50bb3",
+      "metadata": {
+        "train_seed": 44,
+        "epoch": 80,
+        "weight_type": "ema",
+        "model_variant": "E1-8L-Seed44",
+        "optimizer_updates": 54400,
+        "ema_updates": 54400
+      }
+    }
+  },
+  "results": {
+    "OutputOrth": {
+      "weight": {
+        "path": "outputs/fm_next_stage/m2_output_orthogonal_seed44/runs/seed44/epoch_80_ema.pt",
+        "sha256": "5b8bab03624809b14700c9572855d63fe3d5762b5c3b8706cf38cf3fb0fd30f0",
+        "tensor_sha256": "888c6d08a966a72fb2cf99e45e79f9d7020c05971724f9f0d7f59b807312a4ed",
+        "metadata": {
+          "train_seed": 44,
+          "epoch": 80,
+          "weight_type": "ema",
+          "model_variant": "OutputOrth",
+          "optimizer_updates": 54400,
+          "ema_updates": 54400
+        }
+      },
+      "strict_success": 72,
+      "episodes": 120,
+      "per_batch": {
+        "development_a": 34,
+        "development_b": 38
+      }
+    },
+    "Combined": {
+      "weight": {
+        "path": "outputs/fm_next_stage/m2_combined_orthogonal_seed44/runs/seed44/epoch_80_ema.pt",
+        "sha256": "48a39d4af89819e98662f360577f76c5ab31fec6cea38faaf3db8e12391f334b"
+      },
+      "strict_success": 52,
+      "episodes": 120,
+      "per_batch": {
+        "development_a": 28,
+        "development_b": 24
+      }
+    }
+  },
+  "protocol_sha256": "bb8f9fe625ccf2e7c158294a3c98f3bae35341642516e631ebadf888097d0673",
+  "archival_evidence": {
+    "outputs/fm_next_stage/m2_combined_orthogonal_seed44/evaluation/development/case_binding.json": "312a8962cafdef9c8dd8ea81c1a76cc89976cf439ba15abf039b397321712d34",
+    "outputs/fm_next_stage/m2_combined_orthogonal_seed44/evaluation/development/development_episodes.json": "47e1cc9358aaf113aa761d16330e5098f12e3945492eb9943d30446904057608",
+    "outputs/fm_next_stage/m2_combined_orthogonal_seed44/evaluation/development/episode_records.jsonl": "29de1b7f35710dacccffca6caed8a761cddba7f39c7e8becac78112a7672e61a",
+    "outputs/fm_next_stage/m2_combined_orthogonal_seed44/evaluation/summary.json": "91dcf23cc4a4f3af1fa47898218e8f8384f384253c31e844b631c31d0668e1a8",
+    "outputs/fm_next_stage/m2_combined_orthogonal_seed44/audit/training_diagnostic.json": "d0d86bdbbdde6c178dd3fbfa35cfcd43300d3dd35e8e6b4d2289794648756670",
+    "outputs/fm_next_stage/g2_near_success_diagnostics/replay_audit.json": "3814633478bb1d8abbc4eddf83f9bcf4a08a755938446728bba68ca94f55a167"
+  },
+  "diagnostic_label_resolution": "The 72-success diagnostic row identifies its source experiment directory; the recorded checkpoint and per-episode rows identify OutputOrth."
+}

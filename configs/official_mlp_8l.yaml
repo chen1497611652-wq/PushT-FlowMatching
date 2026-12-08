@@ -1,0 +1,17 @@
+name: Official-MLP-8L
+checkpoint_tag: Official-MLP-8L
+model:
+  kind: official
+  width: 512
+  blocks: 8
+  time_dim: 128
+  max_frequency: 100.0
+  expansion: 4
+  dropout: 0.1
+  orthogonal_gain: 1.0
+  parameters: 16991761
+default_seed: 44
+seeds:
+  44:
+    dropout_seed: 44004
+    initial_sha256: 3bd3bfe767b0cfc0c539dff2e47ce75594192bfc058047131b04468cd9d6c1cd

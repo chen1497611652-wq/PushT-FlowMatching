@@ -1,0 +1,34 @@
+[
+  {
+    "model": "Official-MLP-8L",
+    "train_seed": 44,
+    "filename": "official_mlp_8l_seed44_e80_ema.pt",
+    "sha256": "97fa0abf1ae04a5cb66c857abe124d4a52adf8a80034b59417dc4091505a4c50",
+    "bytes": 67999498,
+    "archive": "outputs/fm_next_stage/official_mlp_8x512_seed44/runs/seed44/epoch_80_ema.pt"
+  },
+  {
+    "model": "OutputOrth-G2",
+    "train_seed": 44,
+    "filename": "outputorth_g2_seed44_e80_ema.pt",
+    "sha256": "5b8bab03624809b14700c9572855d63fe3d5762b5c3b8706cf38cf3fb0fd30f0",
+    "bytes": 50682420,
+    "archive": "outputs/fm_next_stage/m2_output_orthogonal_seed44/runs/seed44/epoch_80_ema.pt"
+  },
+  {
+    "model": "OutputOrth-G2",
+    "train_seed": 45,
+    "filename": "outputorth_g2_seed45_e80_ema.pt",
+    "sha256": "95c1857481fd8f861ee904290d2957f78d0308dbe2e8ddd0f83096778e8ed84e",
+    "bytes": 50682420,
+    "archive": "outputs/fm_next_stage/m2_output_orthogonal_seed45/runs/seed45/epoch_80_ema.pt"
+  },
+  {
+    "model": "E1-8L",
+    "train_seed": 44,
+    "filename": "e1_8l_seed44_e80_ema.pt",
+    "sha256": "6397c94cdf3d0c0118e261d68f5b4e5b75f05ab037c1d064aefeb0c1a4a87d29",
+    "bytes": 67986180,
+    "archive": "outputs/fm_next_stage/e1_depth8_seed44/runs/seed44/epoch_80_ema.pt"
+  }
+]

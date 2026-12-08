@@ -1,0 +1,19 @@
+{
+  "seed": 44,
+  "weights": {
+    "OutputOrth": {
+      "path": "outputs/fm_next_stage/m2_output_orthogonal_seed44/runs/seed44/epoch_80_ema.pt",
+      "sha256": "5b8bab03624809b14700c9572855d63fe3d5762b5c3b8706cf38cf3fb0fd30f0"
+    },
+    "OT96": {
+      "path": "outputs/fm_next_stage/m2_ot96_seed44/runs/seed44/epoch_80_ema.pt",
+      "sha256": "6aa3d4a8a0693fdf7a6f6c7e5f45ab549c5e168d54fb857c2933b2cd5f1f1ca7"
+    }
+  },
+  "protocol_sha256": "9ce420765dc42ea836335fffc18a90d9b5ca5522bdb77efc7b075a2d65b33334",
+  "training_sha256": "4e95c9cc923c12c1b73b36a41a689507fc2db8ae82c25fec0c97c521eb4c2cc0",
+  "worker_sha256": "fecbd2690d4d9e1f06e03d32f0f89bece8b6ea95eee3535d6b71d8c55174b071",
+  "rollout_sha256": "f78baf01ac7a0f47785d74395db706a0b9cf1911e8007088f7be8c0289b3f144",
+  "evaluator_sha256": "94337de27be9feee32299843c3eba5950edb31d95bf2ca37656f5d12446514dc",
+  "workers": 8
+}

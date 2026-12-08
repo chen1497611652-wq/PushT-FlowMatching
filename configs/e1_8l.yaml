@@ -1,0 +1,20 @@
+name: E1-8L
+checkpoint_tag: E1-8L-Seed44
+model:
+  kind: e1_st
+  width: 512
+  blocks: 8
+  time_dim: 128
+  max_frequency: 100.0
+  expansion: 4
+  dropout: 0.0
+  parameters: 16989200
+default_seed: 44
+seeds:
+  44:
+    extra_block_seeds: [44021, 44022, 44007, 44008]
+    output_seed: 44032
+    output_gain: 0.5800915072562592
+    mapping_grid_size: 4097
+    mapping_ridge: 0.01
+    initial_sha256: 4c9a95213433f7114c2efb8686ab23ff41182546c371581a75f131eec8182aee

@@ -1,0 +1,23 @@
+{
+  "seed": 44,
+  "weights": {
+    "G2": {
+      "path": "outputs/fm_next_stage/m2_output_orthogonal_seed44/runs/seed44/epoch_80_ema.pt",
+      "sha256": "5b8bab03624809b14700c9572855d63fe3d5762b5c3b8706cf38cf3fb0fd30f0"
+    },
+    "G1": {
+      "path": "outputs/fm_next_stage/m2_output_gain_seed44/G1/runs/seed44/epoch_80_ema.pt",
+      "sha256": "2b69b9c49ba6cc9ec7cde7c9f8c14158009db0116cc2716d455915965faddf64"
+    },
+    "G3": {
+      "path": "outputs/fm_next_stage/m2_output_gain_seed44/G3/runs/seed44/epoch_80_ema.pt",
+      "sha256": "57a6147d661f21d0b84163f3575f5e2bdfaee03843b6b99ea809296e29a8cce8"
+    }
+  },
+  "protocol_sha256": "12df533e3c4e062ccd6562c9439c20dfbb3ad870ed9683fd7a04aa2c9a19f672",
+  "training_sha256": "43bfdb22f2276c95d15214ceec45a4cdd1050ea1b8e83b2b1c17d55dc558c637",
+  "worker_sha256": "fecbd2690d4d9e1f06e03d32f0f89bece8b6ea95eee3535d6b71d8c55174b071",
+  "rollout_sha256": "f78baf01ac7a0f47785d74395db706a0b9cf1911e8007088f7be8c0289b3f144",
+  "evaluator_sha256": "4344a86f3cdb8a681be1dde249aa3362089750f86648db1e5197eb11c78bb582",
+  "workers": 8
+}

@@ -1,0 +1,50 @@
+{
+  "data": {
+    "train": {
+      "windows": 21739,
+      "episodes": 185,
+      "index_sha256": "e3acc9663f616314b764cd57aac08357d6323a39b73e58b953dbceab4468c622",
+      "observation_sha256": "9537c50d9a33d2a3bde2d3c3445d6ea2c788891208ba562beb8ef2daf5b4ccb6",
+      "action_sha256": "7a67a2c2def47994c6ece306896f415beaa63f544b98d39c164e3500691020d2"
+    },
+    "validation": {
+      "windows": 2469,
+      "episodes": 21,
+      "index_sha256": "d0acf4f5748766231ed6e02bfec6a6c801f8a1066ba9fd7f2ebbb23ef91e0838",
+      "observation_sha256": "c5843548ad9945eed7cf41ae6bb441ef8e674375b2d9c8e0ab0b7818897f4282",
+      "action_sha256": "6df60200eaf540a13ea97db16b13fa4ffec8fe444c8dae8e0551287e2eef3206"
+    }
+  },
+  "normalization": {
+    "state_mean": [
+      229.65492248535156,
+      293.8351745605469,
+      245.481689453125,
+      274.834228515625,
+      1.9268813133239746
+    ],
+    "state_std": [
+      103.91805267333984,
+      98.56867980957031,
+      66.30520629882812,
+      68.6943359375,
+      1.8285315036773682
+    ],
+    "action_mean": [
+      227.4494171142578,
+      295.7809143066406
+    ],
+    "action_std": [
+      102.66792297363281,
+      96.54293823242188
+    ]
+  },
+  "versions": {
+    "torch": "2.7.0+cu128",
+    "gymnasium": "0.29.1",
+    "gym-pusht": "0.1.8",
+    "pymunk": "6.11.1"
+  },
+  "source": "outputs/fm_next_stage/official_mlp_8x512_seed44/audit/preflight_results.json",
+  "source_sha256": "48bf9dfb109a07a9fbf88255d3fd7678eebaf71e6d48187d1e3d669bd26e202e"
+}

@@ -1,0 +1,29 @@
+data:
+  path: data/pusht/pusht_cchi_v7_replay.zarr
+  split_seed: 42
+  validation_fraction: 0.1
+  train_episodes: 185
+  validation_episodes: 21
+  train_windows: 21739
+  validation_windows: 2469
+training:
+  epochs: 80
+  batch_size: 32
+  steps_per_epoch: 680
+  updates: 54400
+  lr: 0.0001
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  weight_decay: 1.0e-5
+  gradient_clip: 10
+  ema_decay: 0.995
+  ema_model_weight: 0.005
+  validation_seed: 2026
+  save_epochs: [60, 80]
+evaluation:
+  protocol: results/evidence/official_comparison/protocol.json
+  horizon: 8
+  execute: 8
+  euler: 40
+  max_steps: 300
+  threshold: 0.95

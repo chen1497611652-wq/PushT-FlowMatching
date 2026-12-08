@@ -1,0 +1,12 @@
+name: R1-Plain-MLP
+checkpoint_tag: R1-Plain-MLP
+model:
+  kind: plain
+  width: 256
+  blocks: 4
+  time_dim: 32
+  parameters: 215312
+default_seed: 43
+seeds:
+  43:
+    initial_sha256: 8da70f5edb7a840df715efdb384d5e0277316d24b550a5b5cad4a943ccbe477c

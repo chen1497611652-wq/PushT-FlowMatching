@@ -1,0 +1,56 @@
+[
+  {
+    "video": "results/videos/g2_success_18260.mp4",
+    "model": "OutputOrth-G2",
+    "seed": 18260,
+    "noise_seed": 1718260,
+    "success": true,
+    "steps": 135,
+    "peak_coverage": 0.9540419982976851,
+    "final_coverage": 0.9540419982976851,
+    "initial_observation": [
+      181.0,
+      400.0,
+      411.9790083809733,
+      417.0876472024944,
+      2.8490138351934675
+    ],
+    "replay_frames": 136
+  },
+  {
+    "video": "results/videos/g2_terminal_failure_18240.mp4",
+    "model": "OutputOrth-G2",
+    "seed": 18240,
+    "noise_seed": 1718240,
+    "success": false,
+    "steps": 300,
+    "peak_coverage": 0.9298627933638919,
+    "final_coverage": 0.6949107744075801,
+    "initial_observation": [
+      65.0,
+      122.0,
+      158.37009244589177,
+      464.9625016878289,
+      3.568434358076567
+    ],
+    "replay_frames": 301
+  },
+  {
+    "video": "results/videos/official_matched_failure_18240.mp4",
+    "model": "Official-MLP-8L",
+    "seed": 18240,
+    "noise_seed": 1718240,
+    "success": false,
+    "steps": 300,
+    "peak_coverage": 0.512913748300104,
+    "final_coverage": 0.0,
+    "initial_observation": [
+      65.0,
+      122.0,
+      158.37009244589177,
+      464.9625016878289,
+      3.568434358076567
+    ],
+    "replay_frames": 301
+  }
+]

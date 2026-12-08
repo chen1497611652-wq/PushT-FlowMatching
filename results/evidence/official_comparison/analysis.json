@@ -1,0 +1,191 @@
+{
+  "aggregate": {
+    "metrics": {
+      "Official-MLP-8L": {
+        "episodes": 120,
+        "successes": 8,
+        "success_rate": 0.06666666666666667,
+        "reached_50": 93,
+        "reached_80": 55,
+        "reached_90": 21,
+        "conversion_80": 0.14545454545454545,
+        "conversion_90": 0.38095238095238093,
+        "mean_peak": 0.6772492222356044,
+        "mean_drop": 0.1448788051888038
+      },
+      "OutputOrth-G2": {
+        "episodes": 120,
+        "successes": 49,
+        "success_rate": 0.4083333333333333,
+        "reached_50": 118,
+        "reached_80": 118,
+        "reached_90": 99,
+        "conversion_80": 0.4152542372881356,
+        "conversion_90": 0.494949494949495,
+        "mean_peak": 0.9233117791272742,
+        "mean_drop": 0.041787228421734345
+      },
+      "E1-8L": {
+        "episodes": 120,
+        "successes": 60,
+        "success_rate": 0.5,
+        "reached_50": 117,
+        "reached_80": 116,
+        "reached_90": 103,
+        "conversion_80": 0.5172413793103449,
+        "conversion_90": 0.5825242718446602,
+        "mean_peak": 0.9185838440754753,
+        "mean_drop": 0.041208228345857884
+      }
+    },
+    "paired": {
+      "OutputOrth-G2 minus Official-MLP-8L": {
+        "delta": 0.3416666666666667,
+        "ci95": [
+          0.25833333333333336,
+          0.425
+        ]
+      },
+      "E1-8L minus Official-MLP-8L": {
+        "delta": 0.43333333333333335,
+        "ci95": [
+          0.325,
+          0.5416666666666666
+        ]
+      },
+      "E1-8L minus OutputOrth-G2": {
+        "delta": 0.09166666666666666,
+        "ci95": [
+          -0.016666666666666666,
+          0.2
+        ]
+      }
+    }
+  },
+  "development_a": {
+    "metrics": {
+      "Official-MLP-8L": {
+        "episodes": 60,
+        "successes": 4,
+        "success_rate": 0.06666666666666667,
+        "reached_50": 44,
+        "reached_80": 27,
+        "reached_90": 10,
+        "conversion_80": 0.14814814814814814,
+        "conversion_90": 0.4,
+        "mean_peak": 0.6369748070647306,
+        "mean_drop": 0.14935686331998463
+      },
+      "OutputOrth-G2": {
+        "episodes": 60,
+        "successes": 27,
+        "success_rate": 0.45,
+        "reached_50": 59,
+        "reached_80": 59,
+        "reached_90": 49,
+        "conversion_80": 0.4576271186440678,
+        "conversion_90": 0.5510204081632653,
+        "mean_peak": 0.9213250574936901,
+        "mean_drop": 0.04453215032802927
+      },
+      "E1-8L": {
+        "episodes": 60,
+        "successes": 27,
+        "success_rate": 0.45,
+        "reached_50": 58,
+        "reached_80": 57,
+        "reached_90": 48,
+        "conversion_80": 0.47368421052631576,
+        "conversion_90": 0.5625,
+        "mean_peak": 0.9020510511365937,
+        "mean_drop": 0.03493324529211132
+      }
+    },
+    "paired": {
+      "OutputOrth-G2 minus Official-MLP-8L": {
+        "delta": 0.38333333333333336,
+        "ci95": [
+          0.2833333333333333,
+          0.5
+        ]
+      },
+      "E1-8L minus Official-MLP-8L": {
+        "delta": 0.38333333333333336,
+        "ci95": [
+          0.2833333333333333,
+          0.5
+        ]
+      },
+      "E1-8L minus OutputOrth-G2": {
+        "delta": 0.0,
+        "ci95": [
+          -0.15,
+          0.15
+        ]
+      }
+    }
+  },
+  "development_b": {
+    "metrics": {
+      "Official-MLP-8L": {
+        "episodes": 60,
+        "successes": 4,
+        "success_rate": 0.06666666666666667,
+        "reached_50": 49,
+        "reached_80": 28,
+        "reached_90": 11,
+        "conversion_80": 0.14285714285714285,
+        "conversion_90": 0.36363636363636365,
+        "mean_peak": 0.7175236374064778,
+        "mean_drop": 0.14040074705762298
+      },
+      "OutputOrth-G2": {
+        "episodes": 60,
+        "successes": 22,
+        "success_rate": 0.36666666666666664,
+        "reached_50": 59,
+        "reached_80": 59,
+        "reached_90": 50,
+        "conversion_80": 0.3728813559322034,
+        "conversion_90": 0.44,
+        "mean_peak": 0.9252985007608586,
+        "mean_drop": 0.03904230651543941
+      },
+      "E1-8L": {
+        "episodes": 60,
+        "successes": 33,
+        "success_rate": 0.55,
+        "reached_50": 59,
+        "reached_80": 59,
+        "reached_90": 55,
+        "conversion_80": 0.559322033898305,
+        "conversion_90": 0.6,
+        "mean_peak": 0.9351166370143569,
+        "mean_drop": 0.047483211399604444
+      }
+    },
+    "paired": {
+      "OutputOrth-G2 minus Official-MLP-8L": {
+        "delta": 0.3,
+        "ci95": [
+          0.16666666666666666,
+          0.43333333333333335
+        ]
+      },
+      "E1-8L minus Official-MLP-8L": {
+        "delta": 0.48333333333333334,
+        "ci95": [
+          0.3,
+          0.6666666666666666
+        ]
+      },
+      "E1-8L minus OutputOrth-G2": {
+        "delta": 0.18333333333333332,
+        "ci95": [
+          0.016666666666666666,
+          0.35
+        ]
+      }
+    }
+  }
+}

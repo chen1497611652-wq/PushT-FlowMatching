@@ -1,0 +1,121 @@
+{
+  "batches": [
+    {
+      "batch": "m2_output_orthogonal_seed44",
+      "first_seed": 17880,
+      "last_seed": 17919,
+      "total": 120,
+      "reached_90": 103,
+      "succeeded": 67,
+      "near_failures": 36,
+      "exact_95": 0
+    },
+    {
+      "batch": "m2_combined_orthogonal_seed44",
+      "first_seed": 17960,
+      "last_seed": 17999,
+      "total": 120,
+      "reached_90": 107,
+      "succeeded": 72,
+      "near_failures": 35,
+      "exact_95": 0
+    },
+    {
+      "batch": "m2_ot96_seed44",
+      "first_seed": 18000,
+      "last_seed": 18039,
+      "total": 120,
+      "reached_90": 105,
+      "succeeded": 57,
+      "near_failures": 48,
+      "exact_95": 0
+    },
+    {
+      "batch": "m2_output_gain_seed44",
+      "first_seed": 18040,
+      "last_seed": 18079,
+      "total": 120,
+      "reached_90": 113,
+      "succeeded": 68,
+      "near_failures": 45,
+      "exact_95": 0
+    },
+    {
+      "batch": "m2_film_b_seed44",
+      "first_seed": 18080,
+      "last_seed": 18119,
+      "total": 120,
+      "reached_90": 108,
+      "succeeded": 58,
+      "near_failures": 50,
+      "exact_95": 0
+    }
+  ],
+  "checkpoint_sha256": "5b8bab03624809b14700c9572855d63fe3d5762b5c3b8706cf38cf3fb0fd30f0",
+  "columns": [
+    "coverage",
+    "block_x",
+    "block_y",
+    "block_angle",
+    "pusher_x",
+    "pusher_y",
+    "pusher_vx",
+    "pusher_vy",
+    "block_vx",
+    "block_vy",
+    "block_omega",
+    "block_com_x",
+    "block_com_y",
+    "target_x",
+    "target_y",
+    "contact_callbacks",
+    "contact_impulse"
+  ],
+  "failures": 214,
+  "controls": 115,
+  "protected_sources_sha256": {
+    "outputs\\fm_next_stage\\m2_output_orthogonal_seed44\\runs\\seed44\\epoch_80_ema.pt": "5b8bab03624809b14700c9572855d63fe3d5762b5c3b8706cf38cf3fb0fd30f0",
+    "eval_bc.py": "f78baf01ac7a0f47785d74395db706a0b9cf1911e8007088f7be8c0289b3f144",
+    "eval_fm.py": "6d2b9be443b4bb00f376b3b7d64fa9c2202d70fe98934eb3caa2b610046f2f8f",
+    "train_fm.py": "7bc18a8d23f23a83c18b7a7ef03cbf03b0498b6f34ff443c9023637f3a8fe36a",
+    "outputs\\fm_next_stage\\m1_0_r1_baselines\\scripts\\evaluate_r1.py": "fecbd2690d4d9e1f06e03d32f0f89bece8b6ea95eee3535d6b71d8c55174b071",
+    "outputs\\fm_next_stage\\m2_combined_orthogonal_seed44\\evaluation\\development\\case_binding.json": "312a8962cafdef9c8dd8ea81c1a76cc89976cf439ba15abf039b397321712d34",
+    "outputs\\fm_next_stage\\m2_combined_orthogonal_seed44\\evaluation\\protocol.json": "bb8f9fe625ccf2e7c158294a3c98f3bae35341642516e631ebadf888097d0673",
+    "outputs\\fm_next_stage\\m2_combined_orthogonal_seed44\\evaluation\\development\\development_episodes.json": "47e1cc9358aaf113aa761d16330e5098f12e3945492eb9943d30446904057608",
+    "outputs\\fm_next_stage\\m2_combined_orthogonal_seed44\\evaluation\\development\\episode_records.jsonl": "29de1b7f35710dacccffca6caed8a761cddba7f39c7e8becac78112a7672e61a",
+    "outputs\\fm_next_stage\\m2_film_b_seed44\\evaluation\\development\\case_binding.json": "19f66bdca32b352c31e01d5cdc786d39c073ab59c781035a09aa9847da918cbd",
+    "outputs\\fm_next_stage\\m2_film_b_seed44\\evaluation\\protocol.json": "e3bc106c6e755e5b682f12b8a0813b40133f4c729e47962ecae9cbe8bd852779",
+    "outputs\\fm_next_stage\\m2_film_b_seed44\\evaluation\\development\\development_episodes.json": "e7b95cc8c7a151e8148b4dfd224063b08767edb4041d28dbcc830c04db23c8b9",
+    "outputs\\fm_next_stage\\m2_film_b_seed44\\evaluation\\development\\episode_records.jsonl": "cd43c83bebd08ef5a6b1453752aa51d01b43cba45958c25ee972f0e6db119318",
+    "outputs\\fm_next_stage\\m2_ot96_seed44\\evaluation\\development\\case_binding.json": "f92bc223cd1d1d0d532a91b64d0086f20c9476aeea3d78a878d477b8932ec6a8",
+    "outputs\\fm_next_stage\\m2_ot96_seed44\\evaluation\\protocol.json": "9ce420765dc42ea836335fffc18a90d9b5ca5522bdb77efc7b075a2d65b33334",
+    "outputs\\fm_next_stage\\m2_ot96_seed44\\evaluation\\development\\development_episodes.json": "c1768438aab5c87d8a7c1dcac8092e9099d84f782f31c424a3d7818b7942552a",
+    "outputs\\fm_next_stage\\m2_ot96_seed44\\evaluation\\development\\episode_records.jsonl": "bf3f2f10681ca20c86e422cd455d47eb7337931dfee15c61051fb9d49c64767c",
+    "outputs\\fm_next_stage\\m2_output_gain_seed44\\evaluation\\development\\case_binding.json": "49cd13659f0e09dd57cd5807e90aa1c0bd9fe4266fce6a8f44d240340235d2eb",
+    "outputs\\fm_next_stage\\m2_output_gain_seed44\\evaluation\\protocol.json": "12df533e3c4e062ccd6562c9439c20dfbb3ad870ed9683fd7a04aa2c9a19f672",
+    "outputs\\fm_next_stage\\m2_output_gain_seed44\\evaluation\\development\\development_episodes.json": "78886d4eb089000bf91ed1d4acf4aa4e9cbae4a13d511fe24a2f971519bb1722",
+    "outputs\\fm_next_stage\\m2_output_gain_seed44\\evaluation\\development\\episode_records.jsonl": "82026cd452f6fc16695c629092c189b6cc571ae98a23fcf570b8873fbb34bcde",
+    "outputs\\fm_next_stage\\m2_output_orthogonal_seed44\\evaluation\\development\\case_binding.json": "b8e8e2a22add7362d75d74c38ae832f07f13ece0017aaa538771994bb955350a",
+    "outputs\\fm_next_stage\\m2_output_orthogonal_seed44\\evaluation\\protocol.json": "0e74485e32ea4c24c5d1da7b0e85a14386b643c50afd780b78b0f726e8bfc5d9",
+    "outputs\\fm_next_stage\\m2_output_orthogonal_seed44\\evaluation\\development\\development_episodes.json": "732fbc3c6b0b4414064de0b049cca9c773f85c1ab7edfe141b655c3ea0dcf9da",
+    "outputs\\fm_next_stage\\m2_output_orthogonal_seed44\\evaluation\\development\\episode_records.jsonl": "ce85475504172f83cb4a47a2fcf241f54c7b57d840641b32fca41f671d2c2a42",
+    "runtime/gym_pusht/pusht.py": "8d3b6b7d065e46fb2bf945b196068cd6c96c107e9644b2606f5ac4d8e7452ff2"
+  },
+  "elapsed_seconds": 293.0239320000401,
+  "trace_sha256": "7832f5c14fbc15ed74653162dfff73c98140e04158c526783299328f1e58bfbf",
+  "max_replay_deviation": {
+    "peak_coverage": 4.440892098500626e-16,
+    "final_coverage": 5.551115123125783e-16,
+    "peak_block_pose": 0.0,
+    "final_block_pose": 0.0,
+    "goal_pose": 0.0
+  },
+  "versions": {
+    "torch": "2.7.0+cu128",
+    "gymnasium": "0.29.1",
+    "gym-pusht": "0.1.8",
+    "pymunk": "6.11.1",
+    "shapely": "2.1.2",
+    "numpy": "2.2.6"
+  }
+}

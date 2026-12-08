@@ -1,0 +1,10 @@
+* text=auto
+*.sh text eol=lf
+*.png binary
+*.mp4 binary
+
+# Preserve the bytes covered by the archive SHA-256 manifest across platforms.
+/results/evidence/**/*.json -text
+/experiments/**/*.json -text
+/experiments/official_comparison/upstream_mlp.yaml -text
+/licenses/much-ado-MIT.txt -text

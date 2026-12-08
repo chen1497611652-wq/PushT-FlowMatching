@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "raw_train_and_validation_state_rows": 25650,
+  "historical_reset_records": 1200,
+  "historical_protocols_with_reset_states": 30,
+  "new_resets": 40,
+  "position_atol": 0.0001,
+  "angle_atol_radians": 1e-05,
+  "angular_difference": "modulo 2*pi",
+  "matches": 0,
+  "raw_demonstration_seed_ids": "not stored by dataset"
+}
